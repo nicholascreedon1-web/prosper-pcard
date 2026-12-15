@@ -41,6 +41,13 @@ service, a casino or resort hotel, or an amount at or just under the $3,000 sing
 limit in the Town's policy). The rules are listed on the site. Being picked does not mean a
 purchase was improper.
 
+## Comments
+
+Comment threads are stored in Supabase. `supabase/schema.sql` holds the tables and the
+row-level security rules: anyone can read, signed-in people can post as themselves,
+three reports hide a comment, and posting is rate-limited. The key in `index.html` is a
+publishable key, meant to be public.
+
 ## Corrections
 
 Check any row against the original spreadsheet. If something is wrong, open an issue.
