@@ -9,144 +9,134 @@
 <meta property="og:description" content="Look up every purchase: 13,985 of them, $3.37 million, from the Town's own records.">
 <meta property="og:type" content="website">
 <style>
-:root{--bg:#fff;--fg:#14161a;--mute:#5b6370;--line:#e3e5e8;--soft:#f4f5f7;--acc:#1a4fd6;--note:#fff8e1}
-@media(prefers-color-scheme:dark){:root{--bg:#111315;--fg:#eef0f2;--mute:#a3aab4;--line:#2b2f34;--soft:#1b1e22;--acc:#8ab4f8;--note:#2a2614}}
+:root{color-scheme:light;--bg:#f4f5f7;--card:#fff;--fg:#16191d;--mute:#5c6370;--line:#e1e4e8;--soft:#f4f5f7;--acc:#1f4fbf;--ink:#14263f;--r:12px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:680px;margin:0 auto;padding:24px 16px 80px}
-h1{font-size:27px;line-height:1.2;margin:0 0 10px}
-h2{font-size:21px;line-height:1.25;margin:34px 0 6px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.bar{background:var(--card);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;background:none;border:0;padding:0;color:var(--fg);font-size:16px}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;font-weight:700}
+.bar small{color:var(--mute);font-size:13px}
+@media(max-width:560px){.bar small{display:none}}
+@media(max-width:480px){.seg{display:flex}.seg button{flex:1;padding:6px 6px;font-size:13px}.panel{padding:16px}h1{font-size:24px}}
+.in,main{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{background:var(--card);border-bottom:1px solid var(--line);padding:28px 0 24px}
+main{padding-top:20px;padding-bottom:64px}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+h2{font-size:17px;line-height:1.3;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
 p{margin:0 0 12px}
 a{color:var(--acc)}
 button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 .mute{color:var(--mute)}
-.small{font-size:16px}
-
-label.ask{display:block;font-weight:700;margin:22px 0 8px;font-size:20px}
-#q{width:100%;font:inherit;font-size:20px;color:inherit;background:var(--bg);border:2px solid var(--fg);border-radius:12px;padding:15px 16px}
-#q:focus{outline:3px solid var(--acc);outline-offset:1px}
-.try{margin:8px 0 0;color:var(--mute);font-size:16px}
-.try button{background:none;border:0;padding:4px 2px;color:var(--acc);text-decoration:underline}
-
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-.pick button{background:var(--bg);border:1px solid var(--mute);border-radius:999px;padding:9px 16px}
-.pick button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:700}
-
+.small{font-size:14px}
+#lede{color:var(--mute);margin:0;max-width:60ch}
+label.ask{position:absolute;left:-9999px}
+.search{position:relative;margin-top:18px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+#q{width:100%;font:inherit;font-size:17px;color:inherit;background:var(--card);border:1px solid #c4c9d0;border-radius:10px;padding:13px 14px 13px 44px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+#q:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(31,79,191,.18)}
+.try{margin:10px 0 0;color:var(--mute);font-size:14px}
+.try button,.inline,.back,.lks button,.cm button{background:none;border:0;padding:0;color:var(--acc);text-decoration:none;font-weight:500}
+.try button:hover,.inline:hover,.back:hover,.lks button:hover{text-decoration:underline}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.panel>h2+.mute{margin-bottom:12px}
+.spot{transition:opacity .3s;min-height:48px;margin:0}
+.spot.fade{opacity:0}
+.label{font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.spot .amt{font-weight:650}
+.spotfoot{display:flex;gap:16px;margin-top:10px;font-size:14px}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:3px;margin:10px 0 6px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;border-radius:6px;padding:6px 12px;font-size:14px;color:var(--mute);white-space:nowrap;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.sort{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);margin:8px 0 0}
+.sort .seg{margin:0}
 .list{list-style:none;margin:0;padding:0}
-.go{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0}
+.colhead{display:flex;justify-content:space-between;font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.go{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0}
+.list li:last-child .go{border-bottom:0}
+.go:hover .n{text-decoration:underline}
 .go .l{min-width:0}
-.go .n{display:block;font-weight:700;color:var(--acc);text-decoration:underline;overflow-wrap:anywhere}
-.go .d{display:block;color:var(--mute);font-size:16px}
-.go .a{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.go .num{color:var(--mute);font-weight:400;margin-right:6px;display:inline-block;text-decoration:none}
-.kind{display:inline-block;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px;font-weight:400;text-decoration:none}
-
-.back{background:none;border:0;padding:10px 0;color:var(--acc);text-decoration:underline;margin-top:8px}
-.kicker{color:var(--mute);margin:10px 0 0;font-size:16px}
-.title{font-size:26px;font-weight:800;line-height:1.2;margin:0 0 4px;overflow-wrap:anywhere}
-.big{font-size:40px;font-weight:800;line-height:1.1;margin:4px 0 12px}
-.facts{margin:0 0 6px;padding-left:22px}
-.facts li{margin-bottom:7px}
-.years{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
-.years div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
-.years div:first-child{border-top:0;background:var(--soft);font-weight:700}
-.years b{font-variant-numeric:tabular-nums}
-.more{display:block;width:100%;margin:16px 0;padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-weight:700}
-
-.sort{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 2px;font-size:16px;color:var(--mute)}
-.sort button{background:var(--bg);border:1px solid var(--mute);border-radius:999px;padding:6px 14px;color:var(--fg)}
-.sort button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-
+.go .n{display:block;color:var(--acc);font-weight:500;overflow-wrap:anywhere}
+.go .d{display:block;color:var(--mute);font-size:14px}
+.go .a{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.go .num{color:var(--mute);margin-right:8px;display:inline-block;font-weight:400;min-width:1.2em}
+.kind{display:inline-block;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:8px;font-weight:500}
+.back{display:inline-block;font-size:14px;margin:0 16px 12px 0}
+.kicker{color:var(--mute);margin:0;font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+.title{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:2px 0 0;overflow-wrap:anywhere}
+.big{font-size:34px;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.facts{margin:0;padding-left:18px;color:#2b3139}
+.facts li{margin-bottom:5px}
+.years{margin:14px 0 0;border-top:1px solid var(--line)}
+.years div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.years div:first-child{display:none}
+.years div:last-child{border-bottom:0}
+.years b{font-weight:600;font-variant-numeric:tabular-nums}
+.more{display:block;width:100%;margin:12px 0 0;padding:10px;background:var(--card);border:1px solid #c4c9d0;border-radius:9px;font-weight:500;font-size:15px}
+.more:hover{background:var(--soft)}
 .buy li{border-bottom:1px solid var(--line)}
-.buy li.open{border:2px solid var(--fg);border-radius:14px;margin:10px 0;padding:0 14px}
-.buy .row{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:none;border:0;padding:14px 0}
-.buy .s{display:block;font-weight:700;overflow-wrap:anywhere}
-.buy .m{display:block;color:var(--mute);font-size:16px}
-.buy .a{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
-.buy .see{display:block;font-weight:400;font-size:15px;color:var(--acc);text-decoration:underline}
+.buy li:last-child{border-bottom:0}
+.buy li.open{border:1px solid #c4c9d0;border-radius:10px;margin:10px 0;padding:0 16px;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.buy .row{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;background:none;border:0;padding:12px 0}
+.buy .row:hover .s{color:var(--acc)}
+.buy .s{display:block;overflow-wrap:anywhere;font-weight:500}
+.buy .m{display:block;color:var(--mute);font-size:14px}
+.buy .a{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.buy .see{display:block;font-size:13px;color:var(--acc);font-weight:500}
 .det{padding:0 0 16px}
-.say{font-size:19px;margin:2px 0 14px}
-.det dl{margin:0 0 14px}
-.det dt{color:var(--mute);font-size:15px;margin-top:8px}
+.say{margin:0 0 12px;font-size:16px}
+.det dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0 0 14px;font-size:14px}
+.det dt{color:var(--mute)}
 .det dd{margin:0;overflow-wrap:anywhere}
-.box{background:var(--note);border-radius:12px;padding:14px;margin:0 0 14px}
-.box h3{font-size:18px;margin:0 0 6px}
-.box ol{margin:8px 0 0;padding-left:22px}
-.box li{margin-bottom:10px}
-.btn{display:inline-block;background:var(--fg);color:var(--bg);border:0;border-radius:10px;padding:12px 16px;font-weight:700;text-decoration:none;margin:4px 0}
-.btn.alt{background:var(--bg);color:var(--fg);border:1px solid var(--fg)}
-.lks button{display:block;background:none;border:0;color:var(--acc);text-decoration:underline;padding:8px 0;text-align:left}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
-.none{padding:20px 0}
-.inline{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline}
-
-
-.hero{background:#0f2a4a;color:#fff;padding:28px 0 26px}
-.hero .in{max-width:680px;margin:0 auto;padding:0 16px}
-.hero h1{font-size:29px;margin:0 0 10px}
-.hero p{color:#d6e0ee;margin:0}
-.hero b{color:#fff}
-.hero label.ask{color:#fff;margin:20px 0 8px}
-.hero #q{background:#fff;color:#14161a;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.hero #q:focus{outline:3px solid #ffd166}
-.hero .try{color:#b9c7da;margin-top:10px}
-.hero .try button{color:#fff}
-main{padding-top:6px}
-.sec{margin:26px 0 0;padding-top:4px}
-.sec>h2{margin-top:10px;font-size:23px}
-.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:26px 0 0}
-.rule{border:0;border-top:6px solid var(--soft);margin:34px -16px 0}
-.cards{display:grid;gap:12px;grid-template-columns:1fr;margin:12px 0 4px;transition:opacity .35s}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr 1fr}}
-.cards.fade{opacity:0}
-@media(max-width:639px){.cards .card:nth-child(n+2){display:none}.card{min-height:200px}}
-@media(min-width:640px){.card{min-height:230px}}
-.card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--bg);border:1px solid var(--line);border-left:5px solid #e0a100;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card:hover{border-color:var(--fg);border-left-color:#e0a100}
-.card .why{font-size:15px;color:var(--mute)}
-.card .amt{font-size:26px;font-weight:800;line-height:1.1}
-.card .st{font-weight:700;overflow-wrap:anywhere}
-.card .m{font-size:15px;color:var(--mute)}
-.card .see{color:var(--acc);text-decoration:underline;font-size:15px;margin-top:auto}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
-.tile{background:var(--soft);border-radius:12px;padding:12px 10px}
-.tile b{display:block;font-size:20px;line-height:1.2}
-.tile span{font-size:14px;color:var(--mute)}
-@media(max-width:420px){.tile b{font-size:17px}}
-.flag{background:var(--note);border-left:5px solid #e0a100;border-radius:10px;padding:10px 12px;margin:0 0 14px}
-.thread{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-.thread h3{font-size:19px;margin:0 0 8px}
-.cm{background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 8px}
-.cm .who{font-weight:700}
-.cm .when{color:var(--mute);font-size:14px;margin-left:6px}
-.cm p{margin:4px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
-.cm button{background:none;border:0;padding:2px 0;margin-right:14px;color:var(--mute);text-decoration:underline;font-size:14px}
+.flag{background:#fff7e6;border:1px solid #f1d9a5;border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.fold{border-top:1px solid var(--line)}
+.fold>summary{padding:12px 0;font-weight:600;cursor:pointer;font-size:15px}
+.fold>div{padding:0 0 14px;font-size:15px}
+.fold ol{margin:8px 0 0;padding-left:20px}
+.fold li{margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:9px;padding:8px 14px;text-decoration:none;font-weight:550;font-size:15px}
+.btn:hover{background:#0d1b2e}
+.btn.alt{background:var(--card);color:var(--fg);border-color:#c4c9d0}
+.btn.alt:hover{background:var(--soft)}
+.btn[disabled]{opacity:.6}
+.lks button{display:block;padding:5px 0;text-align:left}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.none{padding:8px 0}
+.cm{border-bottom:1px solid var(--line);padding:10px 0}
+.cm .who{font-weight:600}
+.cm .when{color:var(--mute);font-size:13px;margin-left:8px}
+.cm p{margin:2px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm button{margin-right:14px;color:var(--mute);font-size:13px}
 .cm.hid{opacity:.6}
-.thread input,.thread textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--mute);border-radius:10px;padding:12px;margin:6px 0}
-.thread textarea{min-height:96px;resize:vertical}
-.rules{font-size:15px;color:var(--mute);margin:8px 0 2px}
-.msg{font-weight:700;margin:8px 0}
-.talkn{color:var(--acc);font-weight:700}
-.quote{display:block;margin-top:4px;font-style:italic}
-details{border-bottom:1px solid var(--line)}
-summary{padding:14px 0;font-weight:700;cursor:pointer}
-footer{margin-top:48px;color:var(--mute);font-size:16px}
+.thread input,.thread textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid #c4c9d0;border-radius:9px;padding:10px 12px;margin:8px 0}
+.thread input:focus,.thread textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(31,79,191,.18)}
+.thread textarea{min-height:90px;resize:vertical}
+.rules{font-size:13px;color:var(--mute);margin:6px 0 2px}
+.msg{font-weight:600;margin:8px 0}
+.talkn{color:var(--mute);font-weight:400}
+.quote{display:block;margin-top:2px;color:var(--fg)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:0}
+.faq summary{padding:12px 0;cursor:pointer;font-weight:500}
+.faq details p{color:#2b3139;font-size:15px}
+footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 </style>
 </head>
 <body>
+<div class="bar"><div class="in"><button class="brand" id="brand"><i>P</i>Prosper Purchase Records</button><small>Public records · Not an official Town site</small></div></div>
 <header class="hero"><div class="in">
-<h1>What the Town of Prosper buys with its credit cards</h1>
+<h1>Town of Prosper credit card purchases</h1>
 <p id="lede"></p>
-
-<label class="ask" for="q">Look up a store, a person or a department</label>
-<input id="q" type="search" placeholder="Type here" autocomplete="off" autocapitalize="off" spellcheck="false">
-<p class="try">For example: <button data-try="pizza">pizza</button>, <button data-try="hotel">hotel</button>, <button data-try="Amazon">Amazon</button>, <button data-try="Police">Police</button></p>
+<label class="ask" for="q">Search for a store, a person or a department</label>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search for a store, a person or a department" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<p class="try">Try <button data-try="pizza">pizza</button>, <button data-try="hotel">hotel</button>, <button data-try="Amazon">Amazon</button> or <button data-try="Police">Police</button></p>
 </div></header>
 <main>
 <div id="out" aria-live="polite"></div>
 
-<h2>Common questions</h2>
+<section class="panel faq"><h2>Common questions</h2>
 <details><summary>What is a Town credit card?</summary>
 <p>The Town gives some employees a credit card to buy things for work, such as supplies, repairs, training and travel. The Town calls them purchase cards or "P-cards". The Town pays the bill with public money.</p></details>
 <details><summary>Does a purchase here mean someone did something wrong?</summary>
@@ -170,7 +160,8 @@ footer{margin-top:48px;color:var(--mute);font-size:16px}
 <details><summary>Who made this, and can I check it?</summary>
 <p>A Prosper resident, using public records. The site is open source, which means anyone can see exactly how it was built and reuse it: <a href="https://github.com/nicholascreedon1-web/prosper-pcard">see the project</a>. If you find a mistake, report it there.</p></details>
 
-<footer><p>Not an official Town of Prosper website. Covers purchases from November 2024 to December 2026.</p></footer>
+</section>
+<footer><p>Not an official Town of Prosper website. Built from public records covering November 2024 to December 2026. <a href="https://github.com/nicholascreedon1-web/prosper-pcard">Open source</a>.</p></footer>
 </main>
 
 <script src="data/data.js"></script>
@@ -194,10 +185,10 @@ var NMON=(+LAST.slice(0,4)-+FIRST.slice(0,4))*12+(+LAST.slice(5,7)-+FIRST.slice(
 
 var BYLINE={};R.forEach(function(r){BYLINE[r[8]]=r});var PICKS=(window.PICKS||[]).filter(function(p){return BYLINE[p[0]]}),WHY=window.WHY||[],PICKWHY={};PICKS.forEach(function(p){PICKWHY[p[0]]=WHY[p[1]]});
 var deck=[],shown=[];
-function deal(){if(deck.length<3){deck=PICKS.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=deck[i];deck[i]=deck[j];deck[j]=x}}var used={};shown=[];while(shown.length<3&&deck.length){var p=deck.pop();if(!used[p[1]]){used[p[1]]=1;shown.push(p)}}}
-function cardsHtml(){return shown.map(function(p){var r=BYLINE[p[0]];return '<button class="card" data-by="buy" data-v="'+r[8]+'"><span class="why">'+esc(WHY[p[1]])+'</span><span class="amt">'+money(r[4])+'</span><span class="st">'+esc(r[1])+'</span><span class="m">'+esc(sdate(r[0])+' · '+r[6]+' · '+r[5])+'</span><span class="see">See details</span></button>'}).join('')}
-function rotate(){var el=document.getElementById('cards');if(!el)return;el.classList.add('fade');setTimeout(function(){deal();el.innerHTML=cardsHtml();el.classList.remove('fade')},350)}
-var paused=false;setInterval(function(){if(!paused&&!document.hidden&&document.getElementById('cards')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))rotate()},8000);
+function deal(){if(!deck.length){deck=PICKS.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=deck[i];deck[i]=deck[j];deck[j]=x}}shown=deck.length?[deck.pop()]:[]}
+function cardsHtml(){if(!shown.length)return '';var p=shown[0],r=BYLINE[p[0]];return '<span class="amt">'+money(r[4])+'</span> at '+esc(r[1])+', '+sdate(r[0])+'. <span class="mute">'+esc(WHY[p[1]])+'</span> <button class="inline" data-by="buy" data-v="'+r[8]+'">View</button>'}
+function rotate(){var el=document.getElementById('spot');if(!el)return;el.classList.add('fade');setTimeout(function(){deal();el.innerHTML=cardsHtml();el.classList.remove('fade')},300)}
+var paused=false;setInterval(function(){if(!paused&&!document.hidden&&document.getElementById('spot')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))rotate()},9000);
 var SB_URL='https://seltyrxunbpjrfjtyxrt.supabase.co', SB_KEY='sb_publishable_We47AiZ3TuOGRLtsvBQLSw__h4fzPBP';
 var sb=null, me=null, myName=null, isAdmin=false, THREADS={}, RECENT=[], threadData=[], sentTo='', tmsg='';
 try{if(SB_KEY&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
@@ -215,15 +206,15 @@ function loadThread(line){
 }
 function paintThread(){
   var el=$('thread');if(!el)return;var keep=($('cbody')||{}).value||'', n=threadData.filter(function(c){return !c.hidden}).length;
-  var h='<h3>What people are saying'+(n?' ('+n+')':'')+'</h3>';
-  if(!threadData.length)h+='<p class="mute">No comments yet. If you know something about this purchase, or have a question, say so.</p>';
+  var h='';
+  if(!threadData.length)h+='<p class="mute">No comments yet.</p>';
   h+=threadData.map(function(c){var mine=me&&c.user_id===me.id;
     return '<div class="cm'+(c.hidden?' hid':'')+'"><span class="who">'+esc(c.profiles?c.profiles.name:'Someone')+'</span><span class="when">'+ago(c.created_at)+(c.hidden?' · hidden after reports':'')+'</span><p>'+esc(c.body)+'</p>'+
       (me&&!mine?'<button data-report="'+c.id+'">Report</button>':'')+(mine||isAdmin?'<button data-del="'+c.id+'">Delete</button>':'')+(isAdmin&&c.hidden?'<button data-unhide="'+c.id+'">Show again</button>':'')+'</div>'}).join('');
   if(tmsg)h+='<p class="msg">'+esc(tmsg)+'</p>';
   if(!me){
     if(sentTo)h+='<p class="msg">Check your email.</p><p>We sent a sign-in link to '+esc(sentTo)+'. Open it on this phone or computer and you will come straight back here.</p><button class="btn alt" data-resend="1">Use a different email</button>';
-    else h+='<p><b>Want to add a comment?</b> Sign in with your email. We send you a link to tap; there is no password. Your email is never shown to anyone.</p><input id="cemail" type="email" inputmode="email" autocomplete="email" placeholder="Your email address"><button class="btn" data-signin="1">Email me a sign-in link</button>';
+    else h+='<p>To comment, enter your email and we will send you a sign-in link. No password. Your email is never shown.</p><input id="cemail" type="email" inputmode="email" autocomplete="email" placeholder="Your email address"><button class="btn" data-signin="1">Send me the link</button>';
   }else if(!myName){
     h+='<p><b>One last step.</b> What name should show next to your comments?</p><input id="cname" maxlength="30" placeholder="For example: Pat from Windsong Ranch"><button class="btn" data-savename="1">Save name</button>';
   }else{
@@ -250,12 +241,12 @@ function talk(){
   if(!sb)return '';
   var seen={},top=[];RECENT.forEach(function(c){if(!seen[c.line]&&BYLINE[c.line]&&top.length<4){seen[c.line]=1;top.push(c)}});
   if(!top.length)return '';
-  return '<section class="sec"><span class="eyebrow">From residents</span><h2>What people are talking about</h2><ul class="list">'+top.map(function(c){var r=BYLINE[c.line],t=THREADS[c.line];
-    return '<li><button class="go" data-by="buy" data-v="'+r[8]+'"><span class="l"><span class="n">'+esc(r[1])+'</span><span class="d">'+esc(sdate(r[0])+' · '+r[6])+'<span class="quote">“'+esc(c.body.length>110?c.body.slice(0,110)+'…':c.body)+'” '+esc(c.profiles?c.profiles.name:'')+', '+ago(c.created_at)+'</span><span class="talkn">'+ncom(t?t.n:1)+'</span></span></span><span class="a">'+money(r[4])+'</span></button></li>'}).join('')+'</ul></section><hr class="rule">';
+  return '<section class="panel"><h2>Recent comments from residents</h2><ul class="list">'+top.map(function(c){var r=BYLINE[c.line],t=THREADS[c.line];
+    return '<li><button class="go" data-by="buy" data-v="'+r[8]+'"><span class="l"><span class="n">'+esc(r[1])+'</span><span class="d">'+esc(sdate(r[0])+' · '+r[6])+'<span class="quote">“'+esc(c.body.length>110?c.body.slice(0,110)+'…':c.body)+'” '+esc(c.profiles?c.profiles.name:'')+', '+ago(c.created_at)+'</span><span class="talkn">'+ncom(t?t.n:1)+'</span></span></span><span class="a">'+money(r[4])+'</span></button></li>'}).join('')+'</ul></section>';
 }
 var KIND={type:{i:11,tab:'Type of purchase',one:'Type of purchase'},store:{i:1,tab:'Store',one:'Store'},dept:{i:5,tab:'Department',one:'Town department'},person:{i:6,tab:'Person',one:'Card used by'},bill:{i:7,one:'One monthly card bill'},buy:{i:8,one:'One purchase'}};
 var TABS=['type','store','dept','person'];
-var st={q:'',by:'type',pick:null,sort:'big',limit:15,open:null,all:false,view:''};
+var st={q:'',by:'type',pick:null,sort:'big',limit:10,open:null,all:false,view:''};
 
 function group(list,i){
   var g={};list.forEach(function(r){var o=g[r[i]]||(g[r[i]]={k:r[i],n:0,s:0});o.n++;o.s+=r[4]});
@@ -298,39 +289,41 @@ function detail(r){
   var bill=R.filter(function(x){return x[7]===r[7]}), who=r[6]===NONAME?'a Town card (the Town\'s records do not list whose)':'the Town card used by <b>'+esc(r[6])+'</b>';
   var row=function(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''};
   var lk=function(by,v,t){return '<button data-by="'+by+'" data-v="'+esc(v)+'">'+esc(t)+'</button>'};
+  var tc=THREADS[r[8]];
   return '<div class="det"><p class="say">On '+fdate(r[0])+', '+who+' '+(r[4]<0?'got a <b>refund of '+money(-r[4])+'</b> from':'was charged <b>'+money(r[4])+'</b> at')+' <b>'+esc(r[1])+'</b>. The card belongs to '+esc(r[5]==='Department not listed'?'a department the records do not list':r[5])+'.</p>'+
-  (PICKWHY[r[8]]?'<p class="flag"><b>Why it is on the stand-out list:</b> '+esc(PICKWHY[r[8]])+' It may have a good reason.</p>':'')+'<dl>'+row('How the Town wrote it down',r[2])+row('Who the Town paid',r[3])+row('Type of purchase (our rough sorting)',r[11])+row('Town\'s document number',r[10])+'</dl>'+
-  '<div class="box"><h3>Want to know what was bought?</h3><p>The Town\'s records do not say. The receipt does, and any member of the public can ask for it. Asking is free; the Town may charge for copies.</p><ol><li><button class="btn" data-copy="req" data-id="'+r[8]+'">Copy a ready-made request</button></li><li>Paste it into the Town\'s request page:<br><a class="btn alt" href="'+PORTAL+'" target="_blank" rel="noopener">Open the Town\'s request page</a></li></ol></div>'+
-  (sb?'<div class="thread" id="thread"><p class="mute">Loading comments…</p></div>':'')+'<div class="lks" style="margin-top:14px"><b>See more</b>'+(bill.length>1?lk('bill',r[7],'The other '+(bill.length===2?'purchase':(bill.length-1)+' purchases')+' on the same monthly card bill ('+money0(sum(bill))+' in all)'):'')+lk('store',r[1],'Everything bought at '+r[1])+(r[6]===NONAME?'':lk('person',r[6],'Everything on '+r[6]+'\'s card'))+lk('dept',r[5],'Everything by '+r[5])+'</div>'+
+  (PICKWHY[r[8]]?'<p class="flag"><b>Why it stands out:</b> '+esc(PICKWHY[r[8]])+' It may have a good reason.</p>':'')+
+  '<dl>'+row('Town\'s note',r[2])+row('Paid to',r[3])+row('Document no.',r[10])+'</dl>'+
+  '<details class="fold"><summary>Find out what was bought</summary><div><p>The Town\'s records do not list the items. The receipt does, and anyone can ask the Town for it. Asking is free; the Town may charge for copies.</p><ol><li><button class="btn" data-copy="req" data-id="'+r[8]+'">Copy a ready-made request</button></li><li>Paste it into <a href="'+PORTAL+'" target="_blank" rel="noopener">the Town\'s request page</a>.</li></ol></div></details>'+
+  (sb?'<details class="fold"'+(tc?' open':'')+'><summary>Comments'+(tc?' ('+tc.n+')':'')+'</summary><div class="thread" id="thread"><p class="mute">Loading…</p></div></details>':'')+
+  '<details class="fold"><summary>Related purchases</summary><div class="lks">'+(bill.length>1?lk('bill',r[7],'The other '+(bill.length===2?'purchase':(bill.length-1)+' purchases')+' on the same monthly card bill'):'')+lk('store',r[1],'Everything bought at '+r[1])+(r[6]===NONAME?'':lk('person',r[6],'Everything on '+r[6]+'\'s card'))+lk('dept',r[5],'Everything by '+r[5])+'</div></details>'+
   '<div class="tools"><button class="btn alt" data-share="buy" data-id="'+r[8]+'">Share this purchase</button></div></div>';
 }
 function purchases(list,by){
   list=list.slice().sort(st.sort==='big'?function(a,b){return b[4]-a[4]}:function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});
   var h='';
-  if(list.length>1)h+='<div class="sort"><span>Show first:</span><button data-sort="big" aria-pressed="'+(st.sort==='big')+'">Biggest</button><button data-sort="new" aria-pressed="'+(st.sort==='new')+'">Newest</button></div>';
+  if(list.length>1)h+='<div class="sort"><span>Sort</span><div class="seg"><button data-sort="big" aria-pressed="'+(st.sort==='big')+'">Biggest</button><button data-sort="new" aria-pressed="'+(st.sort==='new')+'">Newest</button></div></div>';
   h+='<ul class="list buy">'+list.slice(0,st.limit).map(function(r){
     var open=st.open===r[8], meta=[sdate(r[0])];if(by!=='person')meta.push(r[6]);if(by!=='dept'&&by!=='person')meta.push(r[5]);var tc=THREADS[r[8]];
-    return '<li class="'+(open?'open':'')+'"><button class="row" data-open="'+r[8]+'" aria-expanded="'+open+'"><span><span class="s">'+esc(r[1])+'</span><span class="m">'+esc(meta.join(' · '))+'</span>'+(tc?'<span class="m talkn">'+ncom(tc.n)+'</span>':'')+'</span><span class="a">'+(r[4]<0?'Refund ':'')+money(Math.abs(r[4]))+'<span class="see">'+(open?'Close':'See details')+'</span></span></button>'+(open?detail(r):'')+'</li>'
+    return '<li class="'+(open?'open':'')+'"><button class="row" data-open="'+r[8]+'" aria-expanded="'+open+'"><span><span class="s">'+esc(r[1])+'</span><span class="m">'+esc(meta.join(' · '))+'</span>'+(tc?'<span class="m talkn">'+ncom(tc.n)+'</span>':'')+'</span><span class="a">'+(r[4]<0?'Refund ':'')+money(Math.abs(r[4]))+'<span class="see">'+(open?'Close':'Details')+'</span></span></button>'+(open?detail(r):'')+'</li>'
   }).join('')+'</ul>';
-  if(list.length>st.limit)h+='<button class="more" data-more="1">Show more purchases ('+(list.length-st.limit).toLocaleString()+' more)</button>';
+  if(list.length>st.limit)h+='<button class="more" data-more="1">Show more</button>';
   return h;
 }
 function home(){
-  var big=R.reduce(function(a,r){return r[4]>a[4]?r:a},R[0]);
   if(!shown.length)deal();
-  var h=talk()+'<section class="sec"><span class="eyebrow">Worth a look</span><h2>Purchases that stand out</h2><p class="mute small">Picked by simple rules, like a streaming service, a casino hotel or an amount right at the Town\'s limit. Each one may have a good reason. The records do not show what was bought.</p><div class="cards" id="cards">'+cardsHtml()+'</div><div class="tools" style="margin-top:10px"><button class="btn alt" data-shuffle="1">Show me different ones</button><button class="btn alt" data-view="picks">See all '+PICKS.length+'</button></div>'+(sb&&!RECENT.length?'<p class="mute small" style="margin-top:14px">Know something about a purchase, or have a question? Open any purchase and leave a comment for your neighbors.</p>':'')+'</section><hr class="rule">';
-  h+='<section class="sec"><span class="eyebrow">The big picture</span><h2>Where the money went</h2><div class="tiles"><div class="tile"><b>'+money0(TOTAL)+'</b><span>spent in all</span></div><div class="tile"><b>'+money0(TOTAL/NMON)+'</b><span>a month, on average</span></div><div class="tile"><b>'+R.length.toLocaleString()+'</b><span>purchases</span></div></div><p class="mute small">Tap anything underlined to see every purchase behind it.</p>';
-  h+='<div class="pick" role="group" aria-label="Group by">'+TABS.map(function(k){return '<button data-tab="'+k+'" aria-pressed="'+(st.by===k)+'">By '+KIND[k].tab.toLowerCase()+'</button>'}).join('')+'</div>';
+  var h='';
+  if(PICKS.length)h+='<section class="panel"><p class="label">A purchase that stands out</p><p class="spot" id="spot">'+cardsHtml()+'</p><div class="spotfoot"><button class="inline" data-shuffle="1">Show another</button><button class="inline" data-view="picks">See all '+PICKS.length+'</button></div></section>';
+  h+='<section class="panel"><h2>Where the money went</h2><div class="seg" role="group" aria-label="View by">'+TABS.map(function(k){return '<button data-tab="'+k+'" aria-pressed="'+(st.by===k)+'">'+KIND[k].tab+'</button>'}).join('')+'</div>';
   var g=group(R,KIND[st.by].i);g.sort(function(a,b){return (a.k==='Everything else')-(b.k==='Everything else')});
-  h+='<ol class="list">'+g.slice(0,st.limit).map(function(o,i){return goRow(st.by,o,i+1,per100(o.s))}).join('')+'</ol>';
-  if(g.length>st.limit)h+='<button class="more" data-more="1">Show more ('+(g.length-st.limit).toLocaleString()+' more)</button>';
-  h+='</section><hr class="rule"><h2>Good to know</h2><ul class="facts"><li>The biggest single purchase was <b>'+money(big[4])+'</b> at '+esc(big[1])+' on '+fdate(big[0])+'. <button class="inline" data-by="buy" data-v="'+big[8]+'">See it</button></li><li>These records show the store and the amount, not the items. To learn what was bought, anyone can ask the Town for the receipt. Open any purchase to see how.</li></ul>';
+  h+='<div class="colhead"><span>'+KIND[st.by].tab+'</span><span>Total</span></div><ol class="list">'+g.slice(0,st.limit).map(function(o,i){return goRow(st.by,o,i+1,per100(o.s))}).join('')+'</ol>';
+  if(g.length>st.limit)h+='<button class="more" data-more="1">Show more</button>';
+  h+='</section>'+talk();
   return h;
 }
 function draw(){
   var h='';
   if(st.view==='picks'&&!st.pick&&!st.q.trim()){
-    h='<button class="back" data-home="1">‹ Back to the start</button><p class="title">Purchases that stand out</p><p>These '+PICKS.length+' purchases were picked by the simple rules below, not by anyone\'s opinion. <b>Each one may have a perfectly good reason.</b> The records do not show what was bought; the receipt would. Open any purchase to see how to ask for it.</p>';
+    h='<button class="back" data-home="1">← All purchases</button><p class="title">Purchases that stand out</p><p>These '+PICKS.length+' purchases were picked by the simple rules below, not by anyone\'s opinion. <b>Each one may have a perfectly good reason.</b> The records do not show what was bought; the receipt would. Open any purchase to see how to ask for it.</p>';
     WHY.forEach(function(w,i){var ps=PICKS.filter(function(p){return p[1]===i});if(!ps.length)return;h+='<h2>'+esc(w)+'</h2><ul class="list">'+ps.map(function(p){var r=BYLINE[p[0]];return '<li><button class="go" data-by="buy" data-v="'+r[8]+'"><span class="l"><span class="n">'+esc(r[1])+'</span><span class="d">'+esc(sdate(r[0])+' · '+r[6]+' · '+r[5])+'</span></span><span class="a">'+money(r[4])+'</span></button></li>'}).join('')+'</ul>'});
     h+='<p class="mute small" style="margin-top:18px">For a store that shows up many times under one rule, only the three biggest purchases are listed.</p>';
   }
@@ -340,7 +333,7 @@ function draw(){
     if(by==='bill'&&list.length){name=(list[0][6]===NONAME?'A card with no name listed':list[0][6]+'\'s card')+', '+list[0][5]}
     if(by==='buy'&&list.length){name=list[0][1];st.open=list[0][8]}
     if(st.pick&&st.pick.at){name=(st.pick.v===NONAME?'Cards with no name listed':st.pick.v)+' at '+st.pick.at;kick=KIND[by].one+', at one store'}
-    h='<button class="back" data-home="1">‹ Back to the start</button>';
+    h='<button class="back" data-home="1">← All purchases</button>';
     if(st.pick&&st.pick.at)h+=' &nbsp; <button class="back" data-by="'+by+'" data-v="'+esc(st.pick.v)+'">‹ All of '+esc(st.pick.v===NONAME?'the cards with no name':st.pick.v)+'</button>';
     if(!st.pick){
       var w=words(st.q), sug=IDX.filter(function(o){for(var k=0;k<w.length;k++)if(o.t.indexOf(w[k])<0)return false;return true}).sort(function(a,b){return b.s-a.s}).slice(0,5);
@@ -353,16 +346,17 @@ function draw(){
       else{
         h+='<p class="big">'+money0(sum(list))+'</p>'+facts(list,by)+years(list);
         if(by!=='store'&&!(st.pick&&st.pick.at)&&list.length>3){var gs=group(list,1), n=st.all?gs.length:5;h+='<h2>'+(by==='person'||by==='dept'||by==='bill'?'Where it was spent':'Stores')+'</h2><ol class="list">'+gs.slice(0,n).map(function(o,i){return '<li><button class="go" data-store="'+esc(o.k)+'"><span class="l"><span class="n"><span class="num">'+(i+1)+'.</span>'+esc(o.k)+'</span><span class="d">'+buys(o.n)+'</span></span><span class="a">'+money0(o.s)+'</span></button></li>'}).join('')+'</ol>';if(gs.length>5&&!st.all)h+='<button class="more" data-all="1">Show all '+gs.length.toLocaleString()+' stores</button>'}
-        h+='<h2>'+(list.length===1?'The purchase':'Every purchase')+'</h2><p class="mute small">Tap a purchase to see more about it.</p>'+purchases(list,by);
+        h+='<h2>'+(list.length===1?'The purchase':'Every purchase')+'</h2>'+purchases(list,by);
         h+='<div class="tools"><button class="btn alt" data-share="page">Share this page</button><button class="btn alt" data-csv="1">Save this list as a spreadsheet</button></div>';
       }
     }
   }
+  if(st.pick||st.q.trim()||st.view==='picks')h='<section class="panel">'+h.replace(/<h2>/g,'</section><section class="panel"><h2>')+'</section>';
   $('out').innerHTML=h;
   if(st.open&&sb){tmsg='';threadData=[];loadThread(st.open)}
 }
 function url(){var p=new URLSearchParams();if(st.view==='picks'&&!st.pick&&!st.q.trim())p.set('standout','1');else if(st.pick){p.set(st.pick.by,st.pick.v);if(st.pick.at)p.set('at',st.pick.at)}else if(st.q.trim())p.set('q',st.q.trim());else if(st.by!=='type')p.set('by',st.by);return location.pathname+(p.toString()?'#'+p.toString():'')}
-function go(o,keep){st.open=null;st.all=false;st.limit=15;st.view='';for(var k in o)st[k]=o[k];$('q').value=st.pick?'':st.q;draw();if(!keep){history.pushState(null,'',url());window.scrollTo(0,0)}}
+function go(o,keep){st.open=null;st.all=false;st.limit=10;st.view='';for(var k in o)st[k]=o[k];$('q').value=st.pick?'':st.q;draw();if(!keep){history.pushState(null,'',url());window.scrollTo(0,0)}}
 function fromHash(){var p=new URLSearchParams(location.hash.slice(1)),pick=null;Object.keys(KIND).forEach(function(k){if(p.get(k))pick={by:k,v:p.get(k)}});if(pick&&p.get('at'))pick.at=p.get('at');var qb=new URLSearchParams(location.search).get('buy');if(!pick&&qb&&BYLINE[qb])pick={by:'buy',v:qb};go({view:p.get('standout')?'picks':'',q:p.get('q')||'',pick:pick,by:TABS.indexOf(p.get('by'))>=0?p.get('by'):'type'},true)}
 function csv(list,name){
   var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
@@ -374,7 +368,7 @@ function csv(list,name){
 function copy(t,b,done){var ok=function(){b.textContent=done};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('Press and hold to copy:',t)});else prompt('Press and hold to copy:',t)}
 
 var typing;
-$('q').oninput=function(){st.view='';st.q=this.value;st.pick=null;st.open=null;st.all=false;st.limit=15;draw();clearTimeout(typing);typing=setTimeout(function(){history.replaceState(null,'',url())},400)};
+$('q').oninput=function(){st.view='';st.q=this.value;st.pick=null;st.open=null;st.all=false;st.limit=10;draw();clearTimeout(typing);typing=setTimeout(function(){history.replaceState(null,'',url())},400)};
 document.querySelector('.try').onclick=function(e){var b=e.target.closest('button');if(b)go({q:b.dataset.try,pick:null})};
 $('out').onclick=function(e){
   var b=e.target.closest('button');if(!b)return;var d=b.dataset;
@@ -394,8 +388,9 @@ $('out').onclick=function(e){
   else if(d.by)go({q:'',pick:{by:d.by,v:d.v}});
 };
 window.addEventListener('popstate',fromHash);
-$('out').addEventListener('pointerenter',function(e){if(e.target.closest&&e.target.closest('#cards'))paused=true},true);$('out').addEventListener('pointerleave',function(e){if(e.target.id==='cards')paused=false},true);
-$('lede').innerHTML='The Town gives employees credit cards to buy things for work. This site lists <b>every purchase</b> from '+MON[+FIRST.slice(5,7)-1]+' '+FIRST.slice(0,4)+' to '+MON[+LAST.slice(5,7)-1]+' '+LAST.slice(0,4)+': <b>'+R.length.toLocaleString()+' purchases</b> adding up to <b>'+money0(TOTAL)+'</b>. It comes from the Town\'s own records.';
+$('brand').onclick=function(){go({q:'',pick:null})};
+$('out').addEventListener('pointerenter',function(e){if(e.target.closest&&e.target.closest('#spot'))paused=true},true);$('out').addEventListener('pointerleave',function(e){if(e.target.id==='spot')paused=false},true);
+$('lede').innerHTML='Every purchase Town employees made on Town credit cards, '+MON[+FIRST.slice(5,7)-1]+' '+FIRST.slice(0,4)+' to '+MON[+LAST.slice(5,7)-1]+' '+LAST.slice(0,4)+'. '+R.length.toLocaleString()+' purchases, '+money0(TOTAL)+' in all.';
 fromHash();
 if(sb){
   sb.auth.onAuthStateChange(function(ev,session){setTimeout(function(){
