@@ -81,20 +81,55 @@ label.ask{display:block;font-weight:700;margin:22px 0 8px;font-size:20px}
 .none{padding:20px 0}
 .inline{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline}
 
+
+.hero{background:#0f2a4a;color:#fff;padding:28px 0 26px}
+.hero .in{max-width:680px;margin:0 auto;padding:0 16px}
+.hero h1{font-size:29px;margin:0 0 10px}
+.hero p{color:#d6e0ee;margin:0}
+.hero b{color:#fff}
+.hero label.ask{color:#fff;margin:20px 0 8px}
+.hero #q{background:#fff;color:#14161a;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.hero #q:focus{outline:3px solid #ffd166}
+.hero .try{color:#b9c7da;margin-top:10px}
+.hero .try button{color:#fff}
+main{padding-top:6px}
+.sec{margin:26px 0 0;padding-top:4px}
+.sec>h2{margin-top:10px;font-size:23px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:26px 0 0}
+.rule{border:0;border-top:6px solid var(--soft);margin:34px -16px 0}
+.cards{display:grid;gap:12px;grid-template-columns:1fr;margin:12px 0 4px;transition:opacity .35s}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr 1fr}}
+.cards.fade{opacity:0}
+@media(max-width:639px){.cards .card:nth-child(n+2){display:none}.card{min-height:200px}}
+@media(min-width:640px){.card{min-height:230px}}
+.card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--bg);border:1px solid var(--line);border-left:5px solid #e0a100;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card:hover{border-color:var(--fg);border-left-color:#e0a100}
+.card .why{font-size:15px;color:var(--mute)}
+.card .amt{font-size:26px;font-weight:800;line-height:1.1}
+.card .st{font-weight:700;overflow-wrap:anywhere}
+.card .m{font-size:15px;color:var(--mute)}
+.card .see{color:var(--acc);text-decoration:underline;font-size:15px;margin-top:auto}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+.tile{background:var(--soft);border-radius:12px;padding:12px 10px}
+.tile b{display:block;font-size:20px;line-height:1.2}
+.tile span{font-size:14px;color:var(--mute)}
+@media(max-width:420px){.tile b{font-size:17px}}
+.flag{background:var(--note);border-left:5px solid #e0a100;border-radius:10px;padding:10px 12px;margin:0 0 14px}
 details{border-bottom:1px solid var(--line)}
 summary{padding:14px 0;font-weight:700;cursor:pointer}
 footer{margin-top:48px;color:var(--mute);font-size:16px}
 </style>
 </head>
 <body>
-<main>
+<header class="hero"><div class="in">
 <h1>What the Town of Prosper buys with its credit cards</h1>
 <p id="lede"></p>
 
 <label class="ask" for="q">Look up a store, a person or a department</label>
 <input id="q" type="search" placeholder="Type here" autocomplete="off" autocapitalize="off" spellcheck="false">
 <p class="try">For example: <button data-try="pizza">pizza</button>, <button data-try="hotel">hotel</button>, <button data-try="Amazon">Amazon</button>, <button data-try="Police">Police</button></p>
-
+</div></header>
+<main>
 <div id="out" aria-live="polite"></div>
 
 <h2>Common questions</h2>
@@ -110,6 +145,8 @@ footer{margin-top:48px;color:var(--mute);font-size:16px}
 <p>About 4 in 10 of the Town's card bills do not print the employee's name. This site never guesses. Those purchases say "Name not listed by the Town".</p></details>
 <details><summary>How were purchases sorted into types like "Restaurants"?</summary>
 <p>A computer sorted them using the store name and the Town's short note. It is a rough guide and some purchases will be in the wrong group. About 1 in 5 dollars could not be sorted and sits under "Everything else". The store, date, amount and name are exactly as the Town recorded them.</p></details>
+<details><summary>How were the "purchases that stand out" picked?</summary>
+<p>By fixed rules applied to every purchase the same way: for example a streaming service, a casino or resort hotel, a food-delivery app, a note from the Town calling the charge accidental, or an amount at or just under the $3,000 limit in the Town's card policy. Nobody hand-picked them. Being on the list does not mean a purchase was wrong; many will have an ordinary explanation, such as a conference held at a resort.</p></details>
 <details><summary>What are the Town's rules for these cards?</summary>
 <p>The Town's written policy says, among other things, that a single purchase should be under $3,000 and that cards are for Town business only. <a href="source/pcard-policy.pdf">Read the Town's card policy</a>.</p></details>
 <details><summary>Can I get all of it as a spreadsheet?</summary>
@@ -138,9 +175,15 @@ var buys=function(n){return n.toLocaleString()+(n===1?' purchase':' purchases')}
 var TOTAL=sum(R), FIRST=R[0][0], LAST=R[R.length-1][0];
 var NMON=(+LAST.slice(0,4)-+FIRST.slice(0,4))*12+(+LAST.slice(5,7)-+FIRST.slice(5,7))+1;
 
+var BYLINE={};R.forEach(function(r){BYLINE[r[8]]=r});var PICKS=(window.PICKS||[]).filter(function(p){return BYLINE[p[0]]}),WHY=window.WHY||[],PICKWHY={};PICKS.forEach(function(p){PICKWHY[p[0]]=WHY[p[1]]});
+var deck=[],shown=[];
+function deal(){if(deck.length<3){deck=PICKS.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=deck[i];deck[i]=deck[j];deck[j]=x}}var used={};shown=[];while(shown.length<3&&deck.length){var p=deck.pop();if(!used[p[1]]){used[p[1]]=1;shown.push(p)}}}
+function cardsHtml(){return shown.map(function(p){var r=BYLINE[p[0]];return '<button class="card" data-by="buy" data-v="'+r[8]+'"><span class="why">'+esc(WHY[p[1]])+'</span><span class="amt">'+money(r[4])+'</span><span class="st">'+esc(r[1])+'</span><span class="m">'+esc(sdate(r[0])+' · '+r[6]+' · '+r[5])+'</span><span class="see">See details</span></button>'}).join('')}
+function rotate(){var el=document.getElementById('cards');if(!el)return;el.classList.add('fade');setTimeout(function(){deal();el.innerHTML=cardsHtml();el.classList.remove('fade')},350)}
+var paused=false;setInterval(function(){if(!paused&&!document.hidden&&document.getElementById('cards')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))rotate()},8000);
 var KIND={type:{i:11,tab:'Type of purchase',one:'Type of purchase'},store:{i:1,tab:'Store',one:'Store'},dept:{i:5,tab:'Department',one:'Town department'},person:{i:6,tab:'Person',one:'Card used by'},bill:{i:7,one:'One monthly card bill'},buy:{i:8,one:'One purchase'}};
 var TABS=['type','store','dept','person'];
-var st={q:'',by:'type',pick:null,sort:'big',limit:15,open:null,all:false};
+var st={q:'',by:'type',pick:null,sort:'big',limit:15,open:null,all:false,view:''};
 
 function group(list,i){
   var g={};list.forEach(function(r){var o=g[r[i]]||(g[r[i]]={k:r[i],n:0,s:0});o.n++;o.s+=r[4]});
@@ -184,7 +227,7 @@ function detail(r){
   var row=function(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''};
   var lk=function(by,v,t){return '<button data-by="'+by+'" data-v="'+esc(v)+'">'+esc(t)+'</button>'};
   return '<div class="det"><p class="say">On '+fdate(r[0])+', '+who+' '+(r[4]<0?'got a <b>refund of '+money(-r[4])+'</b> from':'was charged <b>'+money(r[4])+'</b> at')+' <b>'+esc(r[1])+'</b>. The card belongs to '+esc(r[5]==='Department not listed'?'a department the records do not list':r[5])+'.</p>'+
-  '<dl>'+row('How the Town wrote it down',r[2])+row('Who the Town paid',r[3])+row('Type of purchase (our rough sorting)',r[11])+row('Town\'s document number',r[10])+'</dl>'+
+  (PICKWHY[r[8]]?'<p class="flag"><b>Why it is on the stand-out list:</b> '+esc(PICKWHY[r[8]])+' It may have a good reason.</p>':'')+'<dl>'+row('How the Town wrote it down',r[2])+row('Who the Town paid',r[3])+row('Type of purchase (our rough sorting)',r[11])+row('Town\'s document number',r[10])+'</dl>'+
   '<div class="box"><h3>Want to know what was bought?</h3><p>The Town\'s records do not say. The receipt does, and any member of the public can ask for it. Asking is free; the Town may charge for copies.</p><ol><li><button class="btn" data-copy="req" data-id="'+r[8]+'">Copy a ready-made request</button></li><li>Paste it into the Town\'s request page:<br><a class="btn alt" href="'+PORTAL+'" target="_blank" rel="noopener">Open the Town\'s request page</a></li></ol></div>'+
   '<div class="lks"><b>See more</b>'+(bill.length>1?lk('bill',r[7],'The other '+(bill.length===2?'purchase':(bill.length-1)+' purchases')+' on the same monthly card bill ('+money0(sum(bill))+' in all)'):'')+lk('store',r[1],'Everything bought at '+r[1])+(r[6]===NONAME?'':lk('person',r[6],'Everything on '+r[6]+'\'s card'))+lk('dept',r[5],'Everything by '+r[5])+'</div>'+
   '<div class="tools"><button class="btn alt" data-share="buy" data-id="'+r[8]+'">Share this purchase</button></div></div>';
@@ -202,17 +245,24 @@ function purchases(list,by){
 }
 function home(){
   var big=R.reduce(function(a,r){return r[4]>a[4]?r:a},R[0]);
-  var h='<h2>Where the money went</h2><p class="mute small">Tap anything underlined to see every purchase behind it.</p>';
+  if(!shown.length)deal();
+  var h='<section class="sec"><span class="eyebrow">Worth a look</span><h2>Purchases that stand out</h2><p class="mute small">Picked by simple rules, like a streaming service, a casino hotel or an amount right at the Town\'s limit. Each one may have a good reason. The records do not show what was bought.</p><div class="cards" id="cards">'+cardsHtml()+'</div><div class="tools" style="margin-top:10px"><button class="btn alt" data-shuffle="1">Show me different ones</button><button class="btn alt" data-view="picks">See all '+PICKS.length+'</button></div></section><hr class="rule">';
+  h+='<section class="sec"><span class="eyebrow">The big picture</span><h2>Where the money went</h2><div class="tiles"><div class="tile"><b>'+money0(TOTAL)+'</b><span>spent in all</span></div><div class="tile"><b>'+money0(TOTAL/NMON)+'</b><span>a month, on average</span></div><div class="tile"><b>'+R.length.toLocaleString()+'</b><span>purchases</span></div></div><p class="mute small">Tap anything underlined to see every purchase behind it.</p>';
   h+='<div class="pick" role="group" aria-label="Group by">'+TABS.map(function(k){return '<button data-tab="'+k+'" aria-pressed="'+(st.by===k)+'">By '+KIND[k].tab.toLowerCase()+'</button>'}).join('')+'</div>';
   var g=group(R,KIND[st.by].i);g.sort(function(a,b){return (a.k==='Everything else')-(b.k==='Everything else')});
   h+='<ol class="list">'+g.slice(0,st.limit).map(function(o,i){return goRow(st.by,o,i+1,per100(o.s))}).join('')+'</ol>';
   if(g.length>st.limit)h+='<button class="more" data-more="1">Show more ('+(g.length-st.limit).toLocaleString()+' more)</button>';
-  h+='<h2>Good to know</h2><ul class="facts"><li>That works out to about <b>'+money0(TOTAL/NMON)+' a month</b>.</li><li>The biggest single purchase was <b>'+money(big[4])+'</b> at '+esc(big[1])+' on '+fdate(big[0])+'. <button class="inline" data-by="buy" data-v="'+big[8]+'">See it</button></li><li>These records show the store and the amount, not the items. To learn what was bought, anyone can ask the Town for the receipt. Open any purchase to see how.</li></ul>';
+  h+='</section><hr class="rule"><h2>Good to know</h2><ul class="facts"><li>The biggest single purchase was <b>'+money(big[4])+'</b> at '+esc(big[1])+' on '+fdate(big[0])+'. <button class="inline" data-by="buy" data-v="'+big[8]+'">See it</button></li><li>These records show the store and the amount, not the items. To learn what was bought, anyone can ask the Town for the receipt. Open any purchase to see how.</li></ul>';
   return h;
 }
 function draw(){
   var h='';
-  if(!st.pick&&!st.q.trim()){h=home()}
+  if(st.view==='picks'&&!st.pick&&!st.q.trim()){
+    h='<button class="back" data-home="1">‹ Back to the start</button><p class="title">Purchases that stand out</p><p>These '+PICKS.length+' purchases were picked by the simple rules below, not by anyone\'s opinion. <b>Each one may have a perfectly good reason.</b> The records do not show what was bought; the receipt would. Open any purchase to see how to ask for it.</p>';
+    WHY.forEach(function(w,i){var ps=PICKS.filter(function(p){return p[1]===i});if(!ps.length)return;h+='<h2>'+esc(w)+'</h2><ul class="list">'+ps.map(function(p){var r=BYLINE[p[0]];return '<li><button class="go" data-by="buy" data-v="'+r[8]+'"><span class="l"><span class="n">'+esc(r[1])+'</span><span class="d">'+esc(sdate(r[0])+' · '+r[6]+' · '+r[5])+'</span></span><span class="a">'+money(r[4])+'</span></button></li>'}).join('')+'</ul>'});
+    h+='<p class="mute small" style="margin-top:18px">For a store that shows up many times under one rule, only the three biggest purchases are listed.</p>';
+  }
+  else if(!st.pick&&!st.q.trim()){h=home()}
   else{
     var list=rows(), by=st.pick&&st.pick.by, name=st.pick?st.pick.v:st.q.trim(), kick=st.pick?KIND[by].one:'Everything that mentions';
     if(by==='bill'&&list.length){name=(list[0][6]===NONAME?'A card with no name listed':list[0][6]+'\'s card')+', '+list[0][5]}
@@ -238,9 +288,9 @@ function draw(){
   }
   $('out').innerHTML=h;
 }
-function url(){var p=new URLSearchParams();if(st.pick){p.set(st.pick.by,st.pick.v);if(st.pick.at)p.set('at',st.pick.at)}else if(st.q.trim())p.set('q',st.q.trim());else if(st.by!=='type')p.set('by',st.by);return p.toString()?'#'+p.toString():location.pathname}
-function go(o,keep){st.open=null;st.all=false;st.limit=15;for(var k in o)st[k]=o[k];$('q').value=st.pick?'':st.q;draw();if(!keep){history.pushState(null,'',url());window.scrollTo(0,0)}}
-function fromHash(){var p=new URLSearchParams(location.hash.slice(1)),pick=null;Object.keys(KIND).forEach(function(k){if(p.get(k))pick={by:k,v:p.get(k)}});if(pick&&p.get('at'))pick.at=p.get('at');go({q:p.get('q')||'',pick:pick,by:TABS.indexOf(p.get('by'))>=0?p.get('by'):'type'},true)}
+function url(){var p=new URLSearchParams();if(st.view==='picks'&&!st.pick&&!st.q.trim())p.set('standout','1');else if(st.pick){p.set(st.pick.by,st.pick.v);if(st.pick.at)p.set('at',st.pick.at)}else if(st.q.trim())p.set('q',st.q.trim());else if(st.by!=='type')p.set('by',st.by);return p.toString()?'#'+p.toString():location.pathname}
+function go(o,keep){st.open=null;st.all=false;st.limit=15;st.view='';for(var k in o)st[k]=o[k];$('q').value=st.pick?'':st.q;draw();if(!keep){history.pushState(null,'',url());window.scrollTo(0,0)}}
+function fromHash(){var p=new URLSearchParams(location.hash.slice(1)),pick=null;Object.keys(KIND).forEach(function(k){if(p.get(k))pick={by:k,v:p.get(k)}});if(pick&&p.get('at'))pick.at=p.get('at');go({view:p.get('standout')?'picks':'',q:p.get('q')||'',pick:pick,by:TABS.indexOf(p.get('by'))>=0?p.get('by'):'type'},true)}
 function csv(list,name){
   var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   var out=['line,date,merchant,as_printed,vendor_field,amount,dept,cardholder,statement,posted,town_document,type_of_purchase'].concat(list.map(function(r){return [r[8],r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[9],r[10],r[11]].map(q).join(',')})).join('\r\n');
@@ -251,11 +301,13 @@ function csv(list,name){
 function copy(t,b,done){var ok=function(){b.textContent=done};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('Press and hold to copy:',t)});else prompt('Press and hold to copy:',t)}
 
 var typing;
-$('q').oninput=function(){st.q=this.value;st.pick=null;st.open=null;st.all=false;st.limit=15;draw();clearTimeout(typing);typing=setTimeout(function(){history.replaceState(null,'',url())},400)};
+$('q').oninput=function(){st.view='';st.q=this.value;st.pick=null;st.open=null;st.all=false;st.limit=15;draw();clearTimeout(typing);typing=setTimeout(function(){history.replaceState(null,'',url())},400)};
 document.querySelector('.try').onclick=function(e){var b=e.target.closest('button');if(b)go({q:b.dataset.try,pick:null})};
 $('out').onclick=function(e){
   var b=e.target.closest('button');if(!b)return;var d=b.dataset;
-  if(d.tab){go({by:d.tab},true);history.replaceState(null,'',url())}
+  if(d.shuffle){rotate()}
+  else if(d.view){go({view:d.view,q:'',pick:null})}
+  else if(d.tab){go({by:d.tab},true);history.replaceState(null,'',url())}
   else if(d.sort){st.sort=d.sort;draw()}
   else if(d.more){st.limit+=50;draw()}
   else if(d.all){st.all=true;draw()}
@@ -268,6 +320,7 @@ $('out').onclick=function(e){
   else if(d.by)go({q:'',pick:{by:d.by,v:d.v}});
 };
 window.addEventListener('popstate',fromHash);
+$('out').addEventListener('pointerenter',function(e){if(e.target.closest&&e.target.closest('#cards'))paused=true},true);$('out').addEventListener('pointerleave',function(e){if(e.target.id==='cards')paused=false},true);
 $('lede').innerHTML='The Town gives employees credit cards to buy things for work. This site lists <b>every purchase</b> from '+MON[+FIRST.slice(5,7)-1]+' '+FIRST.slice(0,4)+' to '+MON[+LAST.slice(5,7)-1]+' '+LAST.slice(0,4)+': <b>'+R.length.toLocaleString()+' purchases</b> adding up to <b>'+money0(TOTAL)+'</b>. It comes from the Town\'s own records.';
 fromHash();
 </script>

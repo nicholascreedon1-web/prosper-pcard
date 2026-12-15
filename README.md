@@ -34,6 +34,13 @@ Open `index.html` in a browser. There is no build step and no server.
 - `type_of_purchase` is a rough, automatic grouping by store name and the Town's note (for example "Restaurants and catered food"). It is a guide only; about a fifth of the dollars sit under "Everything else".
 - `posted` and `town_document` are the posting date and document number from the Town's report.
 
+## Purchases that stand out
+
+The home page rotates through purchases picked by fixed rules (for example a streaming
+service, a casino or resort hotel, or an amount at or just under the $3,000 single-purchase
+limit in the Town's policy). The rules are listed on the site. Being picked does not mean a
+purchase was improper.
+
 ## Corrections
 
 Check any row against the original spreadsheet. If something is wrong, open an issue.
