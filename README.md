@@ -31,6 +31,7 @@ Open `index.html` in a browser. There is no build step and no server.
   Otherwise it reads "Name not printed". No names were guessed.
 - `department` comes from the main budget account on the card's statement.
 - `line` and `statement` are row numbers assigned during cleaning, for reference.
+- `posted` and `town_document` are the posting date and document number from the Town's report.
 
 ## Corrections
 

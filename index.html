@@ -49,7 +49,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sort{display:flex;gap:16px;align-items:center;margin:8px 0 2px;color:var(--mute);font-size:15px}
 .sort button{background:none;border:0;padding:6px 0;color:var(--acc)}
 .sort button[aria-pressed=true]{color:var(--fg);font-weight:600;text-decoration:underline}
-.ch li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:11px 0}
+.ch li{border-bottom:1px solid var(--line)}
+.ch .row{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:none;border:0;padding:11px 0}
+.ch .row:hover .s{text-decoration:underline}
+.ch .l{display:block}.ch .s,.ch .m{display:block}
+.chev{color:var(--mute);font-weight:400;margin-left:10px;font-size:17px}
+.ch li.open{background:var(--soft);margin:0 -12px;padding:0 12px;border-radius:10px}
+.det{padding:2px 0 16px}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0 0 10px;font-size:15px}
+.det dt{color:var(--mute)}.det dd{margin:0;overflow-wrap:anywhere}
+.dn{color:var(--mute);font-size:14.5px;margin:0 0 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.act{background:var(--fg);color:var(--bg);border:0;border-radius:8px;padding:10px 14px;font-weight:600}
+.act+.act{background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+.lks{display:flex;flex-direction:column;align-items:flex-start}
+.lk{background:none;border:0;color:var(--acc);padding:6px 0;text-align:left}
 .ch .l{min-width:0}
 .ch .s{font-weight:600;overflow-wrap:anywhere}
 .ch .m{color:var(--mute);font-size:14.5px}
@@ -84,10 +98,10 @@ footer p{margin:0 0 10px}
 
 <script src="data/data.js"></script>
 <script>
-// row: 0 date, 1 store, 2 as printed, 3 vendor field, 4 amount, 5 department, 6 cardholder, 7 statement
+// row: 0 date, 1 store, 2 as printed, 3 vendor field, 4 amount, 5 department, 6 cardholder, 7 statement, 8 line, 9 posted, 10 town document, 11 search text
 var R=window.ROWS, $=function(i){return document.getElementById(i)};
 var NONAME='No name on statement';
-R.forEach(function(r){if(r[6]==='Name not printed')r[6]=NONAME;if(r[5]==='Not shown')r[5]='No department shown';r[8]=(r[1]+' '+r[2]+' '+r[3]+' '+r[5]+' '+r[6]).toLowerCase()});
+R.forEach(function(r){if(r[6]==='Name not printed')r[6]=NONAME;if(r[5]==='Not shown')r[5]='No department shown';r[11]=(r[1]+' '+r[2]+' '+r[3]+' '+r[5]+' '+r[6]).toLowerCase()});
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var fdate=function(d){return MON[+d.slice(5,7)-1]+' '+(+d.slice(8))+', '+d.slice(0,4)};
 var fmon=function(m){return MON[+m.slice(5,7)-1]+' '+m.slice(0,4)};
@@ -100,13 +114,13 @@ var plural=function(n,w){return n.toLocaleString()+' '+w+(n===1?'':'s')};
 var ALLM=[];(function(){var y=+R[0][0].slice(0,4),m=+R[0][0].slice(5,7),end=R[R.length-1][0].slice(0,7);for(;;){var k=y+'-'+(m<10?'0':'')+m;ALLM.push(k);if(k===end)break;if(++m>12){m=1;y++}}})();
 $('lede').textContent='Every charge on a Town card, '+fmon(ALLM[0])+' to '+fmon(ALLM[ALLM.length-1])+'. '+R.length.toLocaleString()+' charges, '+money0(sum(R))+'.';
 
-var GROUPS={store:{i:1,label:'Stores'},dept:{i:5,label:'Departments'},person:{i:6,label:'People'}};
-var st={q:'',by:'store',pick:null,sort:'big',limit:50};
+var GROUPS={store:{i:1,label:'Stores'},dept:{i:5,label:'Departments'},person:{i:6,label:'People'},stmt:{i:7},charge:{i:8}};var SEG=['store','dept','person'];
+var st={q:'',by:'store',pick:null,sort:'big',limit:50,open:null};
 
 function rows(){
-  if(st.pick){var i=GROUPS[st.pick.by].i,v=st.pick.v;return R.filter(function(r){return r[i]===v})}
+  if(st.pick){var i=GROUPS[st.pick.by].i,v=st.pick.v;return R.filter(function(r){return String(r[i])===String(v)})}
   var w=st.q.toLowerCase().split(/\s+/).filter(Boolean);
-  return R.filter(function(r){for(var k=0;k<w.length;k++)if(r[8].indexOf(w[k])<0)return false;return true});
+  return R.filter(function(r){for(var k=0;k<w.length;k++)if(r[11].indexOf(w[k])<0)return false;return true});
 }
 function group(list,i){
   var g={};list.forEach(function(r){var o=g[r[i]]||(g[r[i]]={k:r[i],n:0,s:0});o.n++;o.s+=r[4]});
@@ -124,6 +138,20 @@ function months(list){
   var max=Math.max.apply(null,ALLM.map(function(k){return m[k]||0}).concat([1]));
   return '<p class="cap">Spending by month</p><div class="months">'+ALLM.map(function(k){var v=Math.max(0,m[k]||0);return '<div class="'+(v?'':'z')+'" style="height:'+(v/max*100).toFixed(1)+'%" title="'+fmon(k)+': '+money0(m[k]||0)+'"></div>'}).join('')+'</div><div class="axis"><span>'+fmon(ALLM[0])+'</span><span>highest month '+money0(max)+'</span><span>'+fmon(ALLM[ALLM.length-1])+'</span></div>';
 }
+function onStmt(r){return R.filter(function(x){return x[7]===r[7]})}
+function request(r){
+  return 'Under the Texas Public Information Act (Government Code Chapter 552), I request a copy of the receipt or invoice, and any supporting documentation, for this Town of Prosper purchase card charge:\n\n'+
+  'Merchant: '+r[2]+'\nAmount: '+money(r[4])+'\nDate charged: '+fdate(r[0])+'\nDate posted: '+fdate(r[9])+'\nCardholder: '+(r[6]===NONAME?'not printed on the statement':r[6])+'\nDepartment: '+r[5]+(r[10]?'\nDocument number on the purchase card statement report: '+r[10]:'')+
+  '\n\nPlease send the records electronically.';
+}
+function detail(r){
+  var s=onStmt(r), row=function(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''};
+  var link=function(by,v,label){return '<button class="lk" data-by="'+by+'" data-v="'+esc(v)+'">'+esc(label)+' ›</button>'};
+  return '<div class="det"><dl>'+row('Store',r[1])+row('As the Town recorded it',r[2])+row('Payee on file',r[3])+row('Amount',money(r[4])+(r[4]<0?' (refund or credit)':''))+row('Charged',fdate(r[0]))+row('Posted',fdate(r[9]))+row('Cardholder',r[6])+row('Department',r[5])+row('Town document no.',r[10])+'</dl>'+
+  '<p class="dn">The records do not say what was bought. The receipt would.</p>'+
+  '<div class="acts"><button class="act" data-copy="req" data-id="'+r[8]+'">Copy a request for the receipt</button><button class="act" data-copy="link" data-id="'+r[8]+'">Copy link to this charge</button></div>'+
+  '<div class="lks">'+link('stmt',r[7],'Everything on this card statement ('+plural(s.length,'charge')+', '+money0(sum(s))+')')+link('store',r[1],'All charges at '+r[1])+(r[6]===NONAME?'':link('person',r[6],'All charges by '+r[6]))+link('dept',r[5],'All '+r[5]+' charges')+'</div></div>';
+}
 function charges(list){
   var by=st.pick&&st.pick.by;
   list=list.slice().sort(st.sort==='big'?function(a,b){return b[4]-a[4]}:function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});
@@ -131,7 +159,8 @@ function charges(list){
   h+=list.slice(0,st.limit).map(function(r){
     var meta=[fdate(r[0])];if(by!=='person')meta.push(r[6]);if(by!=='dept')meta.push(r[5]);
     var title=by==='store'&&r[2]&&r[2].toUpperCase()!==r[1]?r[2]:r[1];
-    return '<li><div class="l"><div class="s">'+esc(title)+'</div><div class="m">'+esc(meta.join(' · '))+'</div></div><div class="a'+(r[4]<0?' neg':'')+'">'+money(r[4])+(r[4]<0?' refund':'')+'</div></li>'
+    var open=st.open===r[8];
+    return '<li class="'+(open?'open':'')+'"><button class="row" data-open="'+r[8]+'" aria-expanded="'+open+'"><span class="l"><span class="s">'+esc(title)+'</span><span class="m">'+esc(meta.join(' · '))+'</span></span><span class="a'+(r[4]<0?' neg':'')+'">'+money(r[4])+(r[4]<0?' refund':'')+'<span class="chev">'+(open?'▴':'▾')+'</span></span></button>'+(open?detail(r):'')+'</li>'
   }).join('')+'</ul>';
   if(list.length>st.limit)h+='<button id="more">Show more ('+(list.length-st.limit).toLocaleString()+' left)</button>';
   return h;
@@ -140,41 +169,46 @@ function charges(list){
 function draw(){
   var h='';
   if(!st.pick&&!st.q.trim()){
-    h='<div class="seg" role="group" aria-label="Group by">'+Object.keys(GROUPS).map(function(k){return '<button data-seg="'+k+'" aria-pressed="'+(st.by===k)+'">'+GROUPS[k].label+'</button>'}).join('')+'</div>';
+    h='<div class="seg" role="group" aria-label="Group by">'+SEG.map(function(k){return '<button data-seg="'+k+'" aria-pressed="'+(st.by===k)+'">'+GROUPS[k].label+'</button>'}).join('')+'</div>';
     var g=group(R,GROUPS[st.by].i);
     h+='<p class="cap">Most money first. Tap a name to see its charges.</p>'+rank(g.slice(0,st.limit),st.by);
     if(g.length>st.limit)h+='<button id="more">Show more ('+(g.length-st.limit).toLocaleString()+' left)</button>';
   }else{
     var list=rows(), name=st.pick?st.pick.v:'“'+st.q.trim()+'”';
+    if(st.pick&&list.length&&st.pick.by==='stmt')name='Card statement: '+list[0][6]+', '+list[0][5];
+    if(st.pick&&list.length&&st.pick.by==='charge'){name=list[0][1];st.open=list[0][8]}
     h='<button class="back" data-back="1">‹ All spending</button><p class="what">'+esc(name)+'</p>';
     if(!list.length){h+='<p class="none">No charges match. Try a shorter word, like part of a store name.</p>'}
     else{
       h+='<p class="big">'+money0(sum(list))+'</p><p class="sub">'+plural(list.length,'charge')+', '+fdate(list[0][0])+' to '+fdate(list[list.length-1][0])+'</p>';
       h+=months(list);
       if(!st.pick){var gs=group(list,1);if(gs.length>1&&gs.length<list.length)h+='<p class="cap">Stores that match</p>'+rank(gs.slice(0,5),'store')}
-      else if(st.pick.by!=='store'){h+='<p class="cap">Top stores</p>'+rank(group(list,1).slice(0,5),'store+')}
-      h+='<p class="cap">Charges</p>'+charges(list);
+      else if(st.pick.by==='person'||st.pick.by==='dept'){h+='<p class="cap">Top stores</p>'+rank(group(list,1).slice(0,5),'store+')}
+      h+='<p class="cap">Charges. Tap one for details.</p>'+charges(list);
     }
   }
   $('out').innerHTML=h;
   var p=new URLSearchParams();if(st.pick){p.set(st.pick.by,st.pick.v)}else if(st.q.trim())p.set('q',st.q.trim());else if(st.by!=='store')p.set('by',st.by);
   history.replaceState(null,'',p.toString()?'#'+p.toString():location.pathname);
 }
-function go(o,top){for(var k in o)st[k]=o[k];st.limit=50;$('q').value=st.pick?'':st.q;draw();if(top)window.scrollTo(0,0)}
+function go(o,top){st.open=null;for(var k in o)st[k]=o[k];st.limit=50;$('q').value=st.pick?'':st.q;draw();if(top)window.scrollTo(0,0)}
 
-$('q').oninput=function(){st.q=this.value;st.pick=null;st.limit=50;draw()};
+$('q').oninput=function(){st.q=this.value;st.pick=null;st.open=null;st.limit=50;draw()};
 $('out').onclick=function(e){
   var b=e.target.closest('button');if(!b)return;
   if(b.dataset.seg)go({by:b.dataset.seg});
   else if(b.dataset.sort){st.sort=b.dataset.sort;draw()}
+  else if(b.dataset.open){var id=+b.dataset.open;st.open=st.open===id?null:id;draw()}
+  else if(b.dataset.copy){var r=R.filter(function(x){return x[8]===+b.dataset.id})[0];var t=b.dataset.copy==='req'?request(r):location.origin+location.pathname+'#charge='+r[8];var done=function(){b.textContent='Copied';};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy this:',t)});else prompt('Copy this:',t)}
   else if(b.dataset.back)go({q:'',pick:null},true);
   else if(b.id==='more'){st.limit+=200;draw()}
   else if(b.dataset.by==='store+'){go({q:(st.pick.v===NONAME?'':st.pick.v+' ')+b.dataset.v,pick:null},true)}
   else if(b.dataset.by)go({q:'',pick:{by:b.dataset.by,v:b.dataset.v}},true);
 };
-(function(){var p=new URLSearchParams(location.hash.slice(1)),pick=null;
-  ['store','dept','person'].forEach(function(k){if(p.get(k))pick={by:k,v:p.get(k)}});
-  go({q:p.get('q')||'',pick:pick,by:GROUPS[p.get('by')]?p.get('by'):'store'})})();
+function fromHash(){var p=new URLSearchParams(location.hash.slice(1)),pick=null;
+  ['store','dept','person','stmt','charge'].forEach(function(k){if(p.get(k))pick={by:k,v:p.get(k)}});
+  go({q:p.get('q')||'',pick:pick,by:SEG.indexOf(p.get('by'))>=0?p.get('by'):'store'})}
+fromHash();window.addEventListener('hashchange',fromHash);
 </script>
 </body>
 </html>
