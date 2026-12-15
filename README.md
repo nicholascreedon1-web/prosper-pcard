@@ -36,10 +36,19 @@ Open `index.html` in a browser. There is no build step and no server.
 
 ## Purchases that stand out
 
-The home page rotates through purchases picked by fixed rules (for example a streaming
-service, a casino or resort hotel, or an amount at or just under the $3,000 single-purchase
-limit in the Town's policy). The rules are listed on the site. Being picked does not mean a
-purchase was improper.
+A purchase is listed only if it matches a rule in the Town's written card policy
+(`source/pcard-policy.pdf`) or the Town's own note on the charge:
+
+1. One purchase of $3,000 or more (the program is for "small purchases under $3,000").
+2. Two or more charges on one card at one store on one day, each under $3,000, that
+   together reach $3,000 (the policy bars splitting to avoid the threshold). At most
+   three days are shown per store.
+3. A charge at a casino hotel ("casinos/gambling facilities" are restricted program-wide).
+4. A charge the Town's own note calls accidental or inadvertent ("legitimate Town
+   business only").
+
+Nothing is listed on appearance alone. A match is a reason to ask for the receipt, not
+a finding of wrongdoing.
 
 ## Comments
 
