@@ -25,12 +25,13 @@ Open `index.html` in a browser. There is no build step and no server.
 ## How the data was cleaned
 
 - One row per charge. Nothing was removed; the total matches the original.
-- `merchant` is a tidied store name so the same store groups together.
+- `merchant` is a tidied store name, in ordinary capitalization, so the same store groups together.
   `as_printed` keeps the Town's original text, which the report cuts at about 28 characters.
 - `cardholder` is filled only where the Town's statement prints a name.
   Otherwise it reads "Name not printed". No names were guessed.
 - `department` comes from the main budget account on the card's statement.
 - `line` and `statement` are row numbers assigned during cleaning, for reference.
+- `type_of_purchase` is a rough, automatic grouping by store name and the Town's note (for example "Restaurants and catered food"). It is a guide only; about a fifth of the dollars sit under "Everything else".
 - `posted` and `town_document` are the posting date and document number from the Town's report.
 
 ## Corrections
